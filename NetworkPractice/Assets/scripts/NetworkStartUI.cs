@@ -1,4 +1,4 @@
-using TMPro;
+using System;
 using UnityEngine;
 using UnityEngine.UI;
 using Unity.Netcode;
@@ -10,8 +10,8 @@ public class NetworkStartUI : MonoBehaviour
 
     private void OnEnable() => BindButtonEvents();
     private void Start() => BindNetworkEvents();
-    private void OnDisable() => UnBindButtonEvents();
-    private void OnDestroy() => UnBindNetworkEvents();
+    private void OnDisable() => UnbindButtonEvents();
+    private void OnDestroy() => UnbindNetworkEvents();
 
     private void BindButtonEvents()
     {
@@ -19,7 +19,7 @@ public class NetworkStartUI : MonoBehaviour
         _clientButton.onClick.AddListener(OnClientButtonClicked);
     }
 
-    private void UnBindButtonEvents()
+    private void UnbindButtonEvents()
     {
         _hostButton.onClick.RemoveListener(OnHostButtonClicked);
         _clientButton.onClick.RemoveListener(OnClientButtonClicked);
@@ -27,18 +27,12 @@ public class NetworkStartUI : MonoBehaviour
 
     private void OnHostButtonClicked()
     {
-        // 호스트 시작
-        // 게임 오브젝트 비활성화
-
         if (!NetworkManager.Singleton.StartHost()) return;
         gameObject.SetActive(false);
     }
 
     private void OnClientButtonClicked()
     {
-        // 클라이언트 시작
-        // 게임 오브젝트 비활성화
-
         if (!NetworkManager.Singleton.StartClient()) return;
         gameObject.SetActive(false);
     }
@@ -48,7 +42,7 @@ public class NetworkStartUI : MonoBehaviour
         NetworkManager.Singleton.OnConnectionEvent += HandleConnetionEvent;
     }
 
-    private void UnBindNetworkEvents()
+    private void UnbindNetworkEvents()
     {
         if (NetworkManager.Singleton == null) return;
         NetworkManager.Singleton.OnConnectionEvent -= HandleConnetionEvent;
@@ -56,6 +50,21 @@ public class NetworkStartUI : MonoBehaviour
 
     private void HandleConnetionEvent(NetworkManager networkManager, ConnectionEventData eventData)
     {
-        Debug.Log($"NetworkStartUI : 접속 - {eventData}, 클라이언트 {eventData.ClientId}");
+        Debug.Log($"NetworkStartUI : 접속 - {eventData.EventType}, 클라이언트 {eventData.ClientId}");
     }
 }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

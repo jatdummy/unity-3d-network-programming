@@ -73,3 +73,35 @@ crashlytics-build.properties
 # Temporary auto-generated Android Assets
 /[Aa]ssets/[Ss]treamingAssets/aa.meta
 /[Aa]ssets/[Ss]treamingAssets/aa/*
+
+# ===== IDE / Editor =====
+# JetBrains Rider / IntelliJ
+.idea/
+*.iml
+*.ipr
+*.iws
+*.sln.iml
+*.DotSettings.user
+.idea.*/
+
+# Visual Studio Code
+.vscode/
+
+# Visual Studio
+*.sln.docstates
+*.ncrunch*
+_ReSharper*/
+
+# ===== Unity extra =====
+# Unity crash / bug reporter
+/[Cc]rash[Rr]eports/
+
+# ===== OS =====
+# Windows
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+$RECYCLE.BIN/
+# macOS
+.DS_Store
+._*
