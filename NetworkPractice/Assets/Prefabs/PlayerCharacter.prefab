@@ -122,6 +122,37 @@ MeshRenderer:
   m_SortingOrder: 0
   m_MaskInteraction: 0
   m_AdditionalVertexStreams: {fileID: 0}
+--- !u!1 &2356808180011155443
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 5688327330759943958}
+  m_Layer: 0
+  m_Name: Muzzle
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &5688327330759943958
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2356808180011155443}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 1.23, z: 0.744}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 1113096289885388301}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &2827520926265106202
 GameObject:
   m_ObjectHideFlags: 0
@@ -137,6 +168,8 @@ GameObject:
   - component: {fileID: -2923191137539547064}
   - component: {fileID: -7707582438619169436}
   - component: {fileID: 8618603324806920491}
+  - component: {fileID: 7821911292586194880}
+  - component: {fileID: -9185930323871200181}
   m_Layer: 0
   m_Name: PlayerCharacter
   m_TagString: Untagged
@@ -160,6 +193,7 @@ Transform:
   - {fileID: 7117635967554841200}
   - {fileID: 650403041680624414}
   - {fileID: 1241656952262862109}
+  - {fileID: 5688327330759943958}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!136 &101011351056617202
@@ -197,7 +231,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: d5a57f767e5e46a458fc5d3c628d0cbb, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Unity.Netcode.Runtime::Unity.Netcode.NetworkObject
-  GlobalObjectIdHash: 3616089518
+  GlobalObjectIdHash: 2018500876
   InScenePlacedSourceGlobalObjectIdHash: 0
   m_InScenePlacedDisabledByDefault: 0
   DeferredDespawnTick: 0
@@ -316,6 +350,37 @@ Rigidbody:
   m_Interpolate: 0
   m_Constraints: 0
   m_CollisionDetection: 0
+--- !u!114 &7821911292586194880
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2827520926265106202}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d9742dce95da70e43aafd8921c208d1e, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PlayerAttack
+  ShowTopMostFoldoutHeaderGroup: 1
+  _fireColldown: 0.3
+  _attackAction: {fileID: -7577443736424777426, guid: b688c4ff603c9d74883f9fee3cf7e175, type: 3}
+  _projectilePrefab: {fileID: 6477331704134395716, guid: 82ebd66e571b74745bbe02d9458c1fd8, type: 3}
+  _muzzleTransform: {fileID: 5688327330759943958}
+--- !u!114 &-9185930323871200181
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2827520926265106202}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1b9fef902f00ba34ca82bc31a25bdb0f, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PlayerHiteEffect
+  ShowTopMostFoldoutHeaderGroup: 1
+  _particlesystem: {fileID: 4180930839170395100, guid: dcd2b22ccd0cc1140a5ce0082069e995, type: 3}
 --- !u!1 &5428146720322885334
 GameObject:
   m_ObjectHideFlags: 0
