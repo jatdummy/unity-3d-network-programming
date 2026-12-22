@@ -41,6 +41,8 @@ public class Projectile : NetworkBehaviour
             stats.TakeDamage(_damage);
             Debug.Log($"{_shooterClientId} 공격 -> {stats.OwnerClientId}");
             // 효과 출력.
+            // 맞은 플레이어의 알림 RPC를 불러 모든 창에서 피격 연출을 재생
+            if (other.TryGetComponent(out PlayerHiteEffect hitEffect)) hitEffect.PlayEffectRpc();
         }
 
         NetworkObject.Despawn();
