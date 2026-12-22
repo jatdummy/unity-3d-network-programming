@@ -21,6 +21,7 @@ public class NetworkStartUI : MonoBehaviour
 
     [SerializeField] private Button _hostButton;
     [SerializeField] private Button _clientButton;
+    [SerializeField] private Button _shutdownButton;
     [SerializeField] private TMP_InputField _joinCodeInput;
     [SerializeField] private TextMeshProUGUI _joinCodeText;
 
@@ -31,6 +32,7 @@ public class NetworkStartUI : MonoBehaviour
     {
         CacheComponents();
         BindNetworkEvents();
+        InitStartButton();
     }
     private void OnDisable() => UnbindButtonEvents();
     private void OnDestroy() => UnbindNetworkEvents();
@@ -39,12 +41,14 @@ public class NetworkStartUI : MonoBehaviour
     {
         _hostButton.onClick.AddListener(OnHostButtonClicked);
         _clientButton.onClick.AddListener(OnClientButtonClicked);
+        _shutdownButton.onClick.AddListener(OnShutdownButtonClicked);
     }
 
     private void UnbindButtonEvents()
     {
         _hostButton.onClick.RemoveListener(OnHostButtonClicked);
         _clientButton.onClick.RemoveListener(OnClientButtonClicked);
+        _shutdownButton.onClick.RemoveListener(OnShutdownButtonClicked);
     }
 
     private async void OnHostButtonClicked()
@@ -107,6 +111,16 @@ public class NetworkStartUI : MonoBehaviour
         }
 
     }
+
+    private void OnShutdownButtonClicked()
+    {
+        NetworkManager.Singleton.Shutdown();
+        _joinCodeText.text = "";
+        // 다시 접속할 수 있게 숨겨 둔 버튼을 되돌림
+        ShowStartButton();
+        Debug.Log("NetworkStartUI : 종료");
+    }
+
     private async Task<string> StartHostWithRelayAsync()
     {
         Allocation allocation = await RelayService.Instance.CreateAllocationAsync(MAX_CONNECTIONS);
@@ -144,6 +158,20 @@ public class NetworkStartUI : MonoBehaviour
     private void CacheComponents()
     {
         _transport = NetworkManager.Singleton.GetComponent<UnityTransport>();
+    }
+
+    // Battle에서 접속한 채 돌아온 대기실에서는 접속 버튼을 숨김
+    private void InitStartButton()
+    {
+        if (!NetworkManager.Singleton.IsListening || NetworkManager.Singleton.ShutdownInProgress) return;
+        HideStartButton();
+    }
+
+    private void ShowStartButton()
+    {
+        _hostButton.gameObject.SetActive(true);
+        _clientButton.gameObject.SetActive(true);
+        SetButtonsInteractable(true);
     }
 
     private void HideStartButton()

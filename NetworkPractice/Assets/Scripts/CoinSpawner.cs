@@ -18,6 +18,8 @@ public class CoinSpawner : MonoBehaviour
     {
         NetworkManager.Singleton.OnServerStarted += HandleServerStarted;
         NetworkManager.Singleton.OnServerStopped += HandleServerStopped;
+        // Battle에서 돌아오면 서버가 이미 시작된 상태라 OnServerStarted가 다시 오지 않으므로 바로 시작
+        if (NetworkManager.Singleton.IsServer) HandleServerStarted();
     }
 
     private void UnbindNetworkEvents()
@@ -58,7 +60,8 @@ public class CoinSpawner : MonoBehaviour
         Vector3 position = new Vector3(x, 0f, z);
         
         NetworkObject coin = Instantiate(_coinPrefab, position, Quaternion.identity);
-        coin.Spawn();
+        // 대기실 씬이 내려가면 코인도 함께 거둠
+        coin.Spawn(true);
     }
 
 
