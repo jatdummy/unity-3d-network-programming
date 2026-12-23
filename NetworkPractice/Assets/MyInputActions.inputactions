@@ -18,7 +18,7 @@
                 {
                     "name": "Fire",
                     "type": "Button",
-                    "id": "57715b14-c357-4de3-b9a9-36f5f74863bf",
+                    "id": "2fea0b8e-599b-459c-afc2-50a6b399c658",
                     "expectedControlType": "",
                     "processors": "",
                     "interactions": "",
@@ -83,8 +83,8 @@
                 },
                 {
                     "name": "",
-                    "id": "025c7e3b-f019-4f91-b902-dba94303f564",
-                    "path": "<Keyboard>/e",
+                    "id": "d8c0a779-1b81-49f8-af02-c2a6323f09ad",
+                    "path": "<Keyboard>/space",
                     "interactions": "",
                     "processors": "",
                     "groups": "",

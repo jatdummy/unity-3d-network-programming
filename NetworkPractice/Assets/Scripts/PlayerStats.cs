@@ -1,30 +1,51 @@
-using System.Net.Sockets;
+using System;
 using Unity.Netcode;
 using UnityEngine;
 using TMPro;
 
 public class PlayerStats : NetworkBehaviour
 {
+    [SerializeField] private int _defaultHealth;
+    
     [SerializeField] private TextMeshProUGUI _scoreText;
+    [SerializeField] private TextMeshProUGUI _healthText;
     
     private NetworkVariable<int> _score = new(0);
-
+    private NetworkVariable<int> _health = new();
+    
+    public event Action OnDied;
     public int Score => _score.Value;
+    public int Health => _health.Value;
 
     public override void OnNetworkSpawn()
     {
-        BindHealthChanged();
+        InitStats();
+        BindStatsValueChanged();
         InitDisplay();
     }
     
     public override void OnNetworkDespawn()
     {
-        UnbindHealthChanged();
+        UnbindStatsValueChanged();
+    }
+
+    private void InitStats()
+    {
+        ResetHealth();
+    }
+
+    public void ResetHealth()
+    {
+        _health.Value = _defaultHealth;
     }
 
     public void TakeDamage(int damage)
     {
-        Debug.Log($"{OwnerClientId} : TakeDamage {damage}");
+        if (!IsServer) return;
+        _health.Value = Mathf.Clamp(_health.Value - damage, 0, _defaultHealth);
+
+        if (_health.Value > 0) return;
+        OnDied?.Invoke();
     }
 
     public void AddScore(int amount)
@@ -32,15 +53,17 @@ public class PlayerStats : NetworkBehaviour
         if (!IsServer) return;
         _score.Value += amount;
     }
-
-    private void BindHealthChanged()
+    
+    private void BindStatsValueChanged()
     {
         _score.OnValueChanged += HandleScoreChanged;
+        _health.OnValueChanged += HandleHealthChanged;
     }
 
-    private void UnbindHealthChanged()
+    private void UnbindStatsValueChanged()
     {
         _score.OnValueChanged -= HandleScoreChanged;
+        _health.OnValueChanged -= HandleHealthChanged;
     }
 
     private void HandleScoreChanged(int previous, int current)
@@ -48,13 +71,24 @@ public class PlayerStats : NetworkBehaviour
         ShowScore(current);
     }
 
+    private void HandleHealthChanged(int previous, int current)
+    {
+        ShowHealth(current);
+    }
+
     private void InitDisplay()
     {
         ShowScore(Score);
+        ShowHealth(Health);
     }
 
     private void ShowScore(int score)
     {
         _scoreText.text = $"{score}";
+    }
+
+    private void ShowHealth(int health)
+    {
+        _healthText.text = $"{health}";
     }
 }
