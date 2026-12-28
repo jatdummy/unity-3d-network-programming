@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "875720361374",
+    "project_id": "fir-auth-20843",
+    "storage_bucket": "fir-auth-20843.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:875720361374:android:a96ec9f76941b3f3dcc28f",
+        "android_client_info": {
+          "package_name": "com.jatdummy.NetworkPractice"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyAaM-5haP0QLfWv_g6LLk-xeAizBcM7jUw"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
