@@ -48,6 +48,7 @@ public class LoginUI : MonoBehaviour
         _checkButton.onClick.AddListener(OnCheckButtonClicked);
         _resendButton.onClick.AddListener(OnResendButtonClicked);
         _verifyLogOutButton.onClick.AddListener(OnLogOutButtonClicked);
+        _playButton.onClick.AddListener(OnPlayButtonClicked);
     }
 
     private void UnbindButtonEvents()
@@ -58,6 +59,7 @@ public class LoginUI : MonoBehaviour
         _checkButton.onClick.RemoveListener(OnCheckButtonClicked);
         _resendButton.onClick.RemoveListener(OnResendButtonClicked);
         _verifyLogOutButton.onClick.RemoveListener(OnLogOutButtonClicked);
+        _playButton.onClick.RemoveListener(OnPlayButtonClicked);
     }
 
     private void BindAuthEvents()
@@ -209,6 +211,11 @@ public class LoginUI : MonoBehaviour
         _statusText.text = "Logged out.";
         _verifyText.text = "Verify User Email.";
         Debug.Log("LoginUI : 로그아웃");
+    }
+
+    private void OnPlayButtonClicked()
+    {
+        SceneManager.LoadScene(_nextSceneName);
     }
 
     private void HandleStateChanged(object sender, EventArgs e)

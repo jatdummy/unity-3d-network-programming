@@ -13,7 +13,7 @@ public class RoomPanel : MonoBehaviour
     [SerializeField] private string _readyKey = "ready";
     [SerializeField] private string _readyTrue = "true";
     [SerializeField] private string _readyFalse = "false";
-    
+
     [SerializeField] private int _minPlayers;
     [SerializeField] private int _idLength;
 
@@ -24,7 +24,7 @@ public class RoomPanel : MonoBehaviour
     [SerializeField] private Button _startButton;
     [SerializeField] private Button _leaveButton;
 
-    [Header("Player List")] 
+    [Header("Player List")]
     [SerializeField] private GameObject[] _playerRows;
     [SerializeField] private TextMeshProUGUI[] _playerIdTexts;
     [SerializeField] private Button[] _readyButtons;
@@ -79,6 +79,7 @@ public class RoomPanel : MonoBehaviour
 
     private void UnbindSessionEvents()
     {
+        if (_session == null) return;
         _session.Changed -= HandleSessionChanged;
     }
 
@@ -89,7 +90,7 @@ public class RoomPanel : MonoBehaviour
             CloseRoom();
             return;
         }
-        
+
         ShowRoom();
     }
 
@@ -108,7 +109,7 @@ public class RoomPanel : MonoBehaviour
         {
             Debug.LogError($"RoomPanel : 방 잠금 실패 - {e.Error} / {e.Message}");
             _isStarting = false;
-            if(_session != null) ShowRoom();
+            if (_session != null) ShowRoom();
         }
     }
 
@@ -116,11 +117,11 @@ public class RoomPanel : MonoBehaviour
     {
         _isSaving = true;
         ShowRoom();
-        
+
         try
         {
             string value = IsReady(_session.CurrentPlayer) ? _readyFalse : _readyTrue;
-            
+
             PlayerProperty property = new(value, VisibilityPropertyOptions.Member);
             _session.CurrentPlayer.SetProperty(_readyKey, property);
 
@@ -130,9 +131,9 @@ public class RoomPanel : MonoBehaviour
         {
             Debug.LogError($"RoomPanel : 준비 상태 저장 실패 - {e.Error} / {e.Message}");
         }
-        
+
         _isSaving = false;
-        if(_session != null) ShowRoom();
+        if (_session != null) ShowRoom();
     }
 
     private async void OnLeaveButtonClicked()
@@ -153,7 +154,7 @@ public class RoomPanel : MonoBehaviour
     {
         if (_session.IsHost)
         {
-            _session.AsHost().DeleteAsync();
+            await _session.AsHost().DeleteAsync();
             return;
         }
 
@@ -166,6 +167,17 @@ public class RoomPanel : MonoBehaviour
         host.IsLocked = true;
         await host.SavePropertiesAsync();
         Debug.Log("RoomPanel : 방 잠금");
+    }
+
+    private async Task UnlockSessionAsync()
+    {
+        if (_session == null || !_session.IsHost || !_session.IsLocked) return;
+
+        IHostSession host = _session.AsHost();
+        host.IsLocked = false;
+        await host.SavePropertiesAsync();
+        Debug.Log("RoomPanel : 방 잠금 해제");
+
     }
 
     private void ShowRoom()
@@ -224,7 +236,7 @@ public class RoomPanel : MonoBehaviour
 
     private bool CanStartGame()
     {
-        if (!_session.IsHost || _isStarting) return false;
+        if (!_session.IsHost || _isStarting || _isSaving) return false;
         return AreAllPlayersReady();
     }
 
@@ -248,10 +260,13 @@ public class RoomPanel : MonoBehaviour
 
         try
         {
-            PlayerProperty property = new(ResolveMyName(), VisibilityPropertyOptions.Member);
-            _session.CurrentPlayer.SetProperty(_nameKey,property);
+            PlayerProperty nameProperty = new(ResolveMyName(), VisibilityPropertyOptions.Member);
+            PlayerProperty readyProperty = new(_readyFalse, VisibilityPropertyOptions.Member);
+            _session.CurrentPlayer.SetProperty(_nameKey, nameProperty);
+            _session.CurrentPlayer.SetProperty(_readyKey, readyProperty);
             await _session.SaveCurrentPlayerDataAsync();
-            Debug.Log($"RoomPanel : 이름 저장 - {property.Value}");
+            Debug.Log($"RoomPanel : 이름 저장 - {nameProperty.Value}");
+            await UnlockSessionAsync();
         }
         catch (SessionException e)
         {
